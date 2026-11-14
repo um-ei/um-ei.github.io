@@ -40,7 +40,9 @@ export default function Research() {
                     <h2><a href={paper.url}>{paper.title}</a></h2>
                     <p className="publication-authors">{paper.authors}</p>
                     <p className="publication-venue"><PublicationRecognition text={paper.venue.replace(' 🏆', '')} /></p>
-                    {paper.extra && <p className="publication-note"><PublicationRecognition text={paper.extra} /></p>}
+                    {paper.extra && paper.extra.split('\n').map(note => (
+                      <p key={note} className="publication-note"><PublicationRecognition text={note} /></p>
+                    ))}
                     <div className="text-links publication-links" aria-label={`Resources for ${paper.title}`}>
                       {paper.links.map((link, index) => <a key={`${link.label}-${index}`} href={link.url}>{link.label === 'Webpage' ? 'Project' : link.label}</a>)}
                     </div>
